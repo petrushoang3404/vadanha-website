@@ -1,40 +1,25 @@
 {
   "projects": [
     {
-      "slug": "slow-hours",
-      "name": "Slow Hours Coffee",
-      "category": "ecommerce",
-      "image": "/uploads/slow-hours.png"
+      "slug": "triviet-machinery",
+      "name": "Trí Việt Machinery",
+      "category": "industrial",
+      "url": "https://trivietmachinery.com/",
+      "image": "/uploads/triviet-machinery.jpg"
     },
     {
-      "slug": "harlow-reed",
-      "name": "Harlow & Reed",
+      "slug": "man-moi",
+      "name": "Mặn Mòi",
+      "category": "hospitality",
+      "url": "https://manmoi.vn/",
+      "image": "/uploads/man-moi.jpg"
+    },
+    {
+      "slug": "humventures",
+      "name": "HumVentures",
       "category": "corporate",
-      "image": "/uploads/harlow-reed.png"
-    },
-    {
-      "slug": "atlas-freight",
-      "name": "Atlas Freight",
-      "category": "redesign",
-      "image": "/uploads/atlas-freight.png"
-    },
-    {
-      "slug": "linden-dental",
-      "name": "Linden Dental",
-      "category": "corporate",
-      "image": "/uploads/linden-dental.png"
-    },
-    {
-      "slug": "tallyo",
-      "name": "Tallyo",
-      "category": "saas",
-      "image": "/uploads/tallyo.png"
-    },
-    {
-      "slug": "fieldhouse",
-      "name": "Fieldhouse Outfitters",
-      "category": "ecommerce",
-      "image": "/uploads/fieldhouse.png"
+      "url": "https://humventures.vn/",
+      "image": "/uploads/humventures.jpg"
     }
   ]
 }

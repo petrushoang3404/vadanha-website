@@ -1,63 +1,41 @@
 {
-  "eyebrow": "Selected concepts",
+  "eyebrow": "Selected work",
   "title": "What we build, in practice.",
-  "intro": "Six concept projects showing how we approach different kinds of businesses. The brands are fictional; real case studies will replace them as projects launch.",
+  "intro": "Websites we have designed and built for businesses in manufacturing, hospitality and beyond. Each one is live: click through to see it in use.",
   "filter": "Filter projects by category",
-  "mockupLabel": "Illustrative homepage design for {{name}}, a concept {{category}} project",
+  "mockupLabel": "Homepage of {{name}}, a {{category}} website built by Vadanha",
+  "visitSite": "Visit site",
   "categories": {
     "all": "All",
-    "ecommerce": "E-commerce",
-    "corporate": "Corporate",
-    "redesign": "Redesign",
-    "saas": "SaaS"
+    "industrial": "Industrial",
+    "hospitality": "Hospitality",
+    "corporate": "Corporate"
   },
   "projects": {
-    "slow-hours": {
-      "summary": "A subscription-first storefront for a small-batch roaster, built around a three-tap reorder flow.",
-      "scope": [
-        "Design",
-        "Storefront build",
-        "Subscriptions"
-      ]
-    },
-    "harlow-reed": {
-      "summary": "A credibility-led site for a boutique law firm, with practice-area pages written for the client’s search intent.",
-      "scope": [
-        "Brand for web",
-        "Design",
-        "Development"
-      ]
-    },
-    "atlas-freight": {
-      "summary": "A redesign of a dated B2B site into a quote-request funnel, migrated with a full redirect map.",
-      "scope": [
-        "Content audit",
-        "Redesign",
-        "SEO migration"
-      ]
-    },
-    "linden-dental": {
-      "summary": "A calm, accessible clinic site where booking an appointment is always one click away.",
+    "triviet-machinery": {
+      "summary": "A bilingual site for a metalworking machinery supplier, with a product catalog organized by machine type and brand, plus news and trade-show updates.",
       "scope": [
         "Design",
         "Development",
-        "Booking integration"
+        "Product catalog",
+        "Vietnamese / English"
       ]
     },
-    "tallyo": {
-      "summary": "A marketing site and product tour for a B2B finance app, with a pricing page designed to qualify leads.",
+    "man-moi": {
+      "summary": "A bilingual website for a Vietnamese cuisine restaurant, built to bring local and international guests from discovery to a visit.",
       "scope": [
-        "Messaging",
-        "Design system",
-        "Development"
-      ]
-    },
-    "fieldhouse": {
-      "summary": "A catalog of 1,200 products reorganized around how customers shop, with filters that actually narrow things down.",
-      "scope": [
-        "Information architecture",
         "Design",
-        "Headless build"
+        "Development",
+        "Vietnamese / English"
+      ]
+    },
+    "humventures": {
+      "summary": "The corporate site for a hospitality group, bringing its restaurant and gift brands, programs and events, careers and press together in one place.",
+      "scope": [
+        "Design",
+        "Development",
+        "Multi-brand content",
+        "Vietnamese / English"
       ]
     }
   }

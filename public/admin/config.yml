@@ -149,6 +149,10 @@ collections:
             label: "Mô tả ảnh (alt text). Giữ nguyên {{name}} và {{category}}"
             widget: text
             i18n: true
+          - name: visitSite
+            label: "Nhãn liên kết \"Xem website\" (đọc bởi trình đọc màn hình)"
+            widget: string
+            i18n: true
           - name: categories
             label: "Tên danh mục"
             widget: object
@@ -159,20 +163,16 @@ collections:
                 label: "Tất cả"
                 widget: string
                 i18n: true
-              - name: ecommerce
-                label: "Thương mại điện tử"
+              - name: industrial
+                label: "Công nghiệp"
+                widget: string
+                i18n: true
+              - name: hospitality
+                label: "Nhà hàng – F&B"
                 widget: string
                 i18n: true
               - name: corporate
                 label: "Doanh nghiệp"
-                widget: string
-                i18n: true
-              - name: redesign
-                label: "Thiết kế lại"
-                widget: string
-                i18n: true
-              - name: saas
-                label: "SaaS"
                 widget: string
                 i18n: true
           - name: projects
@@ -181,8 +181,8 @@ collections:
             i18n: true
             collapsed: true
             fields:
-              - name: slow-hours
-                label: "slow-hours"
+              - name: triviet-machinery
+                label: "Trí Việt Machinery"
                 widget: object
                 i18n: true
                 collapsed: false
@@ -196,8 +196,8 @@ collections:
                     widget: list
                     collapsed: false
                     i18n: true
-              - name: harlow-reed
-                label: "harlow-reed"
+              - name: man-moi
+                label: "Mặn Mòi"
                 widget: object
                 i18n: true
                 collapsed: false
@@ -211,53 +211,8 @@ collections:
                     widget: list
                     collapsed: false
                     i18n: true
-              - name: atlas-freight
-                label: "atlas-freight"
-                widget: object
-                i18n: true
-                collapsed: false
-                fields:
-                  - name: summary
-                    label: "Mô tả dự án"
-                    widget: text
-                    i18n: true
-                  - name: scope
-                    label: "Phạm vi công việc"
-                    widget: list
-                    collapsed: false
-                    i18n: true
-              - name: linden-dental
-                label: "linden-dental"
-                widget: object
-                i18n: true
-                collapsed: false
-                fields:
-                  - name: summary
-                    label: "Mô tả dự án"
-                    widget: text
-                    i18n: true
-                  - name: scope
-                    label: "Phạm vi công việc"
-                    widget: list
-                    collapsed: false
-                    i18n: true
-              - name: tallyo
-                label: "tallyo"
-                widget: object
-                i18n: true
-                collapsed: false
-                fields:
-                  - name: summary
-                    label: "Mô tả dự án"
-                    widget: text
-                    i18n: true
-                  - name: scope
-                    label: "Phạm vi công việc"
-                    widget: list
-                    collapsed: false
-                    i18n: true
-              - name: fieldhouse
-                label: "fieldhouse"
+              - name: humventures
+                label: "HumVentures"
                 widget: object
                 i18n: true
                 collapsed: false
@@ -473,10 +428,6 @@ collections:
             label: "Dòng bản quyền. Giữ nguyên {{year}}"
             widget: string
             i18n: true
-          - name: concepts
-            label: "Ghi chú dự án ý tưởng"
-            widget: string
-            i18n: true
 
   - name: projects_data
     label: "Dự án (ảnh)"
@@ -493,8 +444,9 @@ collections:
             summary: "{{fields.name}}"
             fields:
               - { name: slug, label: "Mã dự án (không đổi)", widget: string, hint: "Dùng để nối với nội dung chữ ở mục Dự án. Không nên sửa." }
-              - { name: name, label: "Tên thương hiệu", widget: string }
-              - { name: category, label: "Danh mục", widget: select, options: [{label: "Thương mại điện tử", value: ecommerce}, {label: "Doanh nghiệp", value: corporate}, {label: "Thiết kế lại", value: redesign}, {label: "SaaS", value: saas}] }
+              - { name: name, label: "Tên khách hàng", widget: string }
+              - { name: category, label: "Danh mục", widget: select, options: [{label: "Công nghiệp", value: industrial}, {label: "Nhà hàng – F&B", value: hospitality}, {label: "Doanh nghiệp", value: corporate}] }
+              - { name: url, label: "Link website", widget: string, hint: "Địa chỉ website đang hoạt động, ví dụ https://manmoi.vn/" }
               - { name: image, label: "Ảnh dự án", widget: image, hint: "Ảnh chụp giao diện website, tỷ lệ 4:3 (ví dụ 1600×1200). Hiển thị ở mục Dự án và trang chủ." }
 
   - name: advanced

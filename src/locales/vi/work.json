@@ -1,63 +1,41 @@
 {
-  "eyebrow": "Dự án ý tưởng",
+  "eyebrow": "Dự án tiêu biểu",
   "title": "Chúng tôi xây dựng như thế nào.",
-  "intro": "Sáu dự án ý tưởng cho thấy cách chúng tôi tiếp cận từng loại hình doanh nghiệp. Các thương hiệu là hư cấu; các dự án thực tế sẽ thay thế khi được ra mắt.",
+  "intro": "Những website chúng tôi đã thiết kế và xây dựng cho doanh nghiệp trong lĩnh vực sản xuất, nhà hàng và nhiều ngành khác. Tất cả đều đang hoạt động: bấm vào để xem trực tiếp.",
   "filter": "Lọc dự án theo danh mục",
-  "mockupLabel": "Thiết kế trang chủ minh họa cho {{name}}, một dự án ý tưởng thuộc nhóm {{category}}",
+  "mockupLabel": "Trang chủ của {{name}}, website {{category}} do Vadanha thực hiện",
+  "visitSite": "Xem website",
   "categories": {
     "all": "Tất cả",
-    "ecommerce": "Thương mại điện tử",
-    "corporate": "Doanh nghiệp",
-    "redesign": "Thiết kế lại",
-    "saas": "SaaS"
+    "industrial": "Công nghiệp",
+    "hospitality": "Nhà hàng – F&B",
+    "corporate": "Doanh nghiệp"
   },
   "projects": {
-    "slow-hours": {
-      "summary": "Cửa hàng trực tuyến ưu tiên đặt hàng định kỳ cho thương hiệu rang xay nhỏ, với quy trình đặt lại chỉ trong ba lần chạm.",
-      "scope": [
-        "Thiết kế",
-        "Xây dựng cửa hàng",
-        "Đặt hàng định kỳ"
-      ]
-    },
-    "harlow-reed": {
-      "summary": "Website tạo uy tín cho một văn phòng luật nhỏ, với các trang lĩnh vực hành nghề được viết theo nhu cầu tìm kiếm của khách hàng.",
-      "scope": [
-        "Nhận diện cho web",
-        "Thiết kế",
-        "Phát triển"
-      ]
-    },
-    "atlas-freight": {
-      "summary": "Thiết kế lại website B2B cũ thành phễu yêu cầu báo giá, chuyển đổi cùng bản đồ chuyển hướng đầy đủ.",
-      "scope": [
-        "Kiểm kê nội dung",
-        "Thiết kế lại",
-        "Chuyển đổi SEO"
-      ]
-    },
-    "linden-dental": {
-      "summary": "Website phòng khám nhẹ nhàng, dễ truy cập, nơi việc đặt lịch hẹn luôn chỉ cách một lần bấm.",
+    "triviet-machinery": {
+      "summary": "Website song ngữ cho nhà cung cấp máy gia công kim loại, với danh mục sản phẩm sắp xếp theo loại máy và thương hiệu, cùng tin tức và sự kiện triển lãm.",
       "scope": [
         "Thiết kế",
         "Phát triển",
-        "Tích hợp đặt lịch"
+        "Danh mục sản phẩm",
+        "Tiếng Việt / Tiếng Anh"
       ]
     },
-    "tallyo": {
-      "summary": "Website giới thiệu và tham quan sản phẩm cho ứng dụng tài chính B2B, với trang bảng giá giúp sàng lọc khách hàng tiềm năng.",
+    "man-moi": {
+      "summary": "Website song ngữ cho nhà hàng ẩm thực Việt, giúp thực khách trong và ngoài nước tìm hiểu và ghé thăm.",
       "scope": [
-        "Thông điệp",
-        "Hệ thống thiết kế",
-        "Phát triển"
-      ]
-    },
-    "fieldhouse": {
-      "summary": "Danh mục 1.200 sản phẩm được sắp xếp lại theo cách khách hàng mua sắm, với bộ lọc thực sự thu hẹp kết quả.",
-      "scope": [
-        "Kiến trúc thông tin",
         "Thiết kế",
-        "Xây dựng headless"
+        "Phát triển",
+        "Tiếng Việt / Tiếng Anh"
+      ]
+    },
+    "humventures": {
+      "summary": "Website doanh nghiệp của một tập đoàn nhà hàng – dịch vụ, tập hợp các thương hiệu nhà hàng và quà tặng, chương trình – sự kiện, tuyển dụng và báo chí tại một nơi.",
+      "scope": [
+        "Thiết kế",
+        "Phát triển",
+        "Nội dung đa thương hiệu",
+        "Tiếng Việt / Tiếng Anh"
       ]
     }
   }

@@ -14,17 +14,19 @@ export const nav = [
   { key: 'faq', href: '#faq' },
 ] as const
 
-export type Category = 'ecommerce' | 'corporate' | 'redesign' | 'saas'
+export type Category = 'industrial' | 'hospitality' | 'corporate'
 
-export const categories: ('all' | Category)[] = ['all', 'ecommerce', 'corporate', 'redesign', 'saas']
+export const categories: ('all' | Category)[] = ['all', 'industrial', 'hospitality', 'corporate']
 
 export type Project = {
   slug: string
   name: string
   category: Category
+  /** Live site URL. */
+  url: string
   /** Screenshot uploaded from the CMS (path under public/). */
   image: string
 }
 
-// Illustrative concept projects with fictional brands (edited from the CMS at /admin).
+// Client websites built by Vadanha (edited from the CMS at /admin).
 export const projects = projectsData.projects as Project[]

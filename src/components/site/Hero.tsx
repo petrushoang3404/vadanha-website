@@ -4,7 +4,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { projects } from '@/data/content'
 import { assetUrl } from '@/lib/utils'
 
-const showcase = [projects[0], projects[1], projects[4]]
+const showcase = projects.slice(0, 3)
 // Images are 4:3. Frames shorter than that crop the bottom, so the tops stagger and every screenshot bleeds off the panel's bottom edge
 const aspects = ['aspect-[4/2.7]', 'aspect-[4/2.9]', 'aspect-[4/2.4]']
 

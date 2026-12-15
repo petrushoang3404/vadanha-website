@@ -24,7 +24,6 @@ export function Footer() {
         <div className="container-site mt-16">
           <div className="flex flex-col gap-2 border-t pt-6 text-sm text-brand-foreground/70 sm:flex-row sm:justify-between">
             <p>{t('footer.rights', { year })}</p>
-            <p>{t('footer.concepts')}</p>
           </div>
         </div>
       </div>
