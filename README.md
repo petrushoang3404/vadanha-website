@@ -6,7 +6,10 @@ Marketing site for a web design and development studio. Vite, React, TypeScript,
 npm install
 npm run dev     # local dev server
 npm run build   # type-check and production build
+npm run test:e2e  # Playwright end-to-end tests (builds and serves the site itself)
 ```
+
+**End-to-end tests** (`e2e/`, config in `playwright.config.ts`) run against the production build on a desktop (Desktop Chrome) and a mobile (Pixel 7) profile. They cover anchor navigation and the skip link, the VI/EN switch (content, `lang`, title, meta description, persistence after reload), the project category filter, the mobile menu drawer, and contact form validation plus the composed `mailto:` link. Expected copy is read from `src/locales/` and `src/content/projects.json`, so editing text in the CMS does not break them. First run only: `npx playwright install chromium`.
 
 - Design tokens (colors, type scale, layout utilities): `src/index.css`
 - All copy, in Vietnamese (default) and English: `src/locales/vi.json`, `src/locales/en.json` (setup in `src/i18n.ts`)
@@ -16,7 +19,7 @@ npm run build   # type-check and production build
 
 ## Deployment (GitHub Pages)
 
-Every push to `main` builds the site and deploys it with `.github/workflows/deploy.yml` (it can also be run manually from the Actions tab). The workflow only installs, builds and publishes; it does not run tests.
+Every push to `main` builds the site and deploys it with `.github/workflows/deploy.yml` (it can also be run manually from the Actions tab). The workflow runs two jobs in parallel, `build` and `test` (Playwright end-to-end tests), and deploys only when both succeed. If the tests fail, the HTML report is attached to the run as the `playwright-report` artifact.
 
 **One-time repository setup**
 
@@ -36,7 +39,7 @@ If the workflow fails with a permissions error, check **Settings → Actions →
 
 ## Quản lý nội dung / Content management
 
-Dashboard: `https://petrushoang3404.github.io/vadanha-website/admin/` (local: `http://localhost:5173/admin/`). It is [Sveltia CMS](https://sveltiacms.app) configured in `public/admin/config.yml`: it edits the JSON files above and commits to `main`; the existing deploy workflow then publishes the change (about 1–2 minutes).
+Dashboard: `https://petrushoang3404.github.io/vadanha-website/admin/` (local: `http://localhost:5173/admin/`). It is [Sveltia CMS](https://sveltiacms.app) configured in `public/admin/config.yml`: it edits the JSON files above and commits to `main`; the deploy workflow then runs the end-to-end tests and publishes the change if they pass.
 
 - **Nội dung trang**: all copy, Vietnamese and English side by side (switch locale at the top right of the editor).
 - **Dự án (ảnh)**: project name, category and screenshot (required, 4:3 ratio, e.g. 1600×1200). The same images appear in the Work section and the homepage showcase.
