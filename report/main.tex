@@ -1,0 +1,494 @@
+% Báo cáo Thực tập đồ án thực tế: Website Vadanha
+% Biên dịch: latexmk -xelatex main.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}[Scale=0.95,WordSpace={1,0.6,0.3}]
+
+\usepackage[a4paper,top=2.6cm,bottom=2.4cm,left=2.5cm,right=2.2cm,headheight=30pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{2pt}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+% Sequence diagram helpers
+\tikzset{
+  lifehead/.style={draw=forest,fill=bone,rounded corners=2pt,align=center,font=\small,minimum height=0.75cm,text width=2.2cm},
+  msgarrow/.style={-{Stealth[length=2mm]},draw=forest,thick},
+  retarrow/.style={-{Stealth[length=2mm]},draw=forest,dashed},
+}
+\newcommand{\lifeline}[4]{% x, label, bottom y, name
+  \node[lifehead] (#4) at (#1,0) {#2};
+  \draw[gray,dashed] (#1,-0.4) -- (#1,#3);}
+\newcommand{\msg}[4]{\draw[msgarrow] (#1,#3) -- node[above=1pt,font=\scriptsize,align=center,inner sep=1pt]{#4} (#2,#3);}
+\newcommand{\ret}[4]{\draw[retarrow] (#1,#3) -- node[above=1pt,font=\scriptsize,align=center,inner sep=1pt]{#4} (#2,#3);}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{forest}{HTML}{0F3A2B}
+\definecolor{lime}{HTML}{CDF26B}
+\definecolor{bone}{HTML}{F4F1EA}
+\definecolor{todo}{HTML}{B3261E}
+
+\newcommand{\todo}[1]{\textcolor{todo}{\textbf{[CẦN ĐIỀN: #1]}}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+% Tiếng Việt cho các nhãn tự động
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\linespread{1.05}
+\setlength{\emergencystretch}{2.5em}
+
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+\captionsetup{font=small,labelfont=bf}
+\captionsetup[table]{position=top}
+
+% Đầu trang / chân trang theo mẫu
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM\\Khoa Toán -- Tin học}
+\fancyfoot[L]{\small Báo cáo Thực tập đồ án thực tế -- Website Vadanha}
+\fancyfoot[R]{\small Trang \thepage/\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ============================== BÌA ==============================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+{\large\bfseries ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\par}
+\vspace{2pt}
+{\large\bfseries TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN\par}
+\vspace{2pt}
+{\large\bfseries KHOA TOÁN -- TIN HỌC\par}
+\vspace{1.2cm}
+\includegraphics[height=4.2cm]{figures/logo_hcmus.png}
+\vspace{1.5cm}
+
+{\fontsize{22}{28}\selectfont\bfseries NGHIÊN CỨU, THIẾT KẾ VÀ PHÁT TRIỂN\\WEBSITE GIỚI THIỆU DOANH NGHIỆP\par}
+\vspace{6pt}
+{\fontsize{20}{26}\selectfont\bfseries THỰC TẬP ĐỒ ÁN THỰC TẾ\par}
+\vspace{8pt}
+{\large HỌC KỲ I, NĂM HỌC 2026-2027\par}
+\vspace{2cm}
+
+\begin{flushleft}
+\large
+\begin{tabular}{@{}p{0.42\textwidth}@{}p{0.56\textwidth}@{}}
+-- Ngành: & \textbf{Khoa học dữ liệu} \\[5pt]
+-- Đơn vị nhận thực tập: & \textbf{Công ty TNHH Vadanha} \\[5pt]
+-- Người hướng dẫn: & \textbf{Lâm Trung Kiên} \\[5pt]
+-- Giảng viên hướng dẫn: & \textbf{ThS. Hà Minh Tuấn} \\[5pt]
+-- Sinh viên thực hiện: & \textbf{Hoàng Minh Hiển} \\[5pt]
+-- MSSV: & \textbf{22280021} \\
+\end{tabular}
+\end{flushleft}
+
+\vfill
+{\large TP. Hồ Chí Minh, tháng 12/2026\par}
+\end{titlepage}
+
+% ============================== MỤC LỤC ==============================
+\tableofcontents
+\newpage
+
+% ============================== 1. CHƯƠNG TRÌNH THỰC TẬP ==============================
+\section{Chương trình thực tập}
+
+\begin{itemize}
+  \item \textbf{Đơn vị thực tập:} Công ty TNHH Vadanha
+  \item \textbf{Vị trí thực tập:} Phát triển ứng dụng
+  \item \textbf{Thời gian thực tập:} 15/09/2026 -- 22/12/2026 (14 tuần)
+  \item \textbf{Đề tài:} Nghiên cứu, thiết kế và phát triển website giới thiệu doanh nghiệp tích hợp hệ thống quản trị nội dung (CMS Dashboard).
+\end{itemize}
+
+\textbf{Nội dung công việc:} tìm hiểu lĩnh vực hoạt động và định hướng của doanh nghiệp; phân tích yêu cầu, đề xuất ý tưởng website giới thiệu; thiết kế và phát triển giao diện responsive trên máy tính, máy tính bảng và điện thoại; xây dựng CMS Dashboard để người quản trị tự cập nhật nội dung không cần sửa mã nguồn; tự động hoá quy trình build và deploy. Công việc gồm bốn giai đoạn:
+
+\begin{table}[H]
+\centering\small
+\caption{Tổng quan các giai đoạn thực tập}
+\begin{tabularx}{\textwidth}{@{}c L l l@{}}
+\toprule
+\textbf{STT} & \textbf{Giai đoạn} & \textbf{Thời gian} & \textbf{Mức độ hoàn thành} \\
+\midrule
+1 & Tìm hiểu doanh nghiệp, phân tích yêu cầu và xây dựng ý tưởng website & 2 tuần (15/09 -- 28/09/2026) & Đã hoàn thành \\
+2 & Thiết kế và phát triển website tĩnh, tối ưu giao diện responsive & 4 tuần (29/09 -- 26/10/2026) & Đã hoàn thành \\
+3 & Nghiên cứu và phát triển hệ thống CMS Dashboard & 4 tuần (27/10 -- 23/11/2026) & Đã hoàn thành \\
+4 & Xây dựng quy trình CI/CD & 4 tuần (24/11 -- 22/12/2026) & Đã hoàn thành \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================== 2. GIỚI THIỆU DỰ ÁN ==============================
+\section{Giới thiệu dự án}
+
+Là doanh nghiệp thiết kế và phát triển website, Vadanha cần một website giới thiệu, đồng thời đóng vai trò sản phẩm mẫu cho chính dịch vụ công ty cung cấp. Dự án đặt ra ba mục tiêu:
+
+\begin{enumerate}
+  \item \textbf{Thu hút khách hàng:} trình bày dịch vụ, quy trình làm việc, các dự án đã thực hiện và điều hướng khách truy cập đến form liên hệ nhận báo giá.
+  \item \textbf{Song ngữ Việt -- Anh:} phục vụ khách hàng trong nước lẫn quốc tế, mặc định tiếng Việt.
+  \item \textbf{Tự quản trị nội dung:} nhân sự không chuyên lập trình có thể tự sửa văn bản, hình ảnh, danh sách dự án và cập nhật tự động lên website.
+\end{enumerate}
+
+Sản phẩm của dự án gồm trang giới thiệu dành cho khách truy cập và trang quản trị nội dung (CMS Dashboard) dành cho đội ngũ vận hành. Trên trang giới thiệu, khách hàng có thể tìm hiểu tổng quan về công ty, các dịch vụ cung cấp, những dự án đã thực hiện, quy trình làm việc, xem câu hỏi thường gặp và gửi yêu cầu liên hệ. Về phía vận hành, hệ thống không yêu cầu duy trì server hay database riêng; các cập nhật từ lập trình viên hoặc người quản trị được kiểm thử, build và xuất bản tự động lên website (Hình~\ref{fig:arch}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=forest,fill=bone,rounded corners=3pt,align=center,minimum height=1.15cm,minimum width=2.75cm,font=\small},
+  arr/.style={-{Stealth[length=2.2mm]},thick,draw=forest},
+  lbl/.style={font=\scriptsize,align=center,inner sep=2pt}
+]
+\node[box] (editor) at (0,0) {Người quản trị};
+\node[box] (cms) at (4.3,0) {CMS Dashboard\\(Sveltia CMS)};
+\node[box] (gh) at (8.6,0) {GitHub\\repository};
+\node[box] (dev) at (12.9,0) {Lập trình viên};
+\node[box] (worker) at (4.3,-2.3) {Cloudflare Worker\\(xác thực OAuth)};
+\node[box] (ga) at (8.6,-2.3) {GitHub Actions\\(build \& test)};
+\node[box] (pages) at (12.9,-2.3) {GitHub Pages\\(hosting)};
+\node[box] (visitor) at (12.9,-4.6) {Khách truy cập};
+\draw[arr] (editor) -- node[lbl,above]{chỉnh sửa} (cms);
+\draw[arr] (cms) -- node[lbl,above]{commit} (gh);
+\draw[arr] (dev) -- node[lbl,above]{push} (gh);
+\draw[arr,dashed] (cms) -- node[lbl,left]{đăng nhập} (worker);
+\draw[arr,dashed] (worker.north east) -- node[lbl,above,sloped]{đổi token} (gh.south west);
+\draw[arr] (gh) -- node[lbl,right]{trigger} (ga);
+\draw[arr] (ga) -- node[lbl,above]{deploy} (pages);
+\draw[arr] (pages) -- node[lbl,right]{HTTPS} (visitor);
+\end{tikzpicture}
+\caption{Kiến trúc tổng thể của hệ thống}
+\label{fig:arch}
+\end{figure}
+
+% ============================== 3. MÔ TẢ CÔNG VIỆC ==============================
+\section{Mô tả công việc theo giai đoạn}
+
+% ---------- GĐ1 ----------
+\subsection{Giai đoạn 1: Tìm hiểu doanh nghiệp, phân tích yêu cầu và xây dựng ý tưởng website}
+
+\subsubsection*{Nhiệm vụ / Vấn đề cần giải quyết}
+Giai đoạn đầu làm rõ câu hỏi: \emph{website cần truyền tải gì, cho ai và nên xây dựng bằng cách nào?}
+\begin{itemize}
+  \item Tìm hiểu lĩnh vực hoạt động, dịch vụ và khách hàng mục tiêu của Vadanha (doanh nghiệp vừa và nhỏ cần website hoặc cửa hàng trực tuyến).
+  \item Xác định cấu trúc trang (sitemap), định hướng thiết kế và phương án công nghệ.
+\end{itemize}
+
+\subsubsection*{Cách giải quyết}
+\begin{itemize}
+  \item \textbf{Sitemap và luồng nội dung:} nội dung được sắp xếp theo trình tự tìm hiểu giả định của khách truy cập: \emph{doanh nghiệp làm gì $\rightarrow$ có đáng tin cậy không $\rightarrow$ đã làm cho ai $\rightarrow$ quy trình ra sao $\rightarrow$ liên hệ}. Các section được bố trí theo trình tự này trên bố cục one-page, điều hướng bằng anchor và dẫn các call-to-action về form liên hệ; song song đó là nhánh quản trị nội dung cho đội ngũ vận hành (Hình~\ref{fig:sitemap}).
+  \item \textbf{Định hướng thiết kế:} hướng đến phong cách tối giản với bảng màu ba tông (nền màu giấy, chữ xanh rừng đậm, màu nhấn xanh chanh chỉ dùng làm nền cho chữ tối nhằm giữ độ tương phản của chữ). Typography kết hợp font serif cho tiêu đề và sans-serif cho nội dung. Các quy tắc này được chuẩn hoá thành design tokens ngay từ đầu để duy trì tính nhất quán.
+  \item \textbf{Lựa chọn phương án xây dựng website:} triển khai theo mô hình single-page application (SPA) với React và build thành static site, phù hợp với định hướng dùng chính website làm sản phẩm mẫu cho công nghệ công ty cung cấp. \emph{Ưu điểm:} không cần server ứng dụng, có thể host miễn phí và chủ động tuỳ biến thiết kế cũng như accessibility. \emph{Nhược điểm:} thay đổi bố cục hoặc tính năng vẫn cần lập trình viên và phải bổ sung giải pháp CMS riêng cho việc cập nhật nội dung (thực hiện ở giai đoạn 3).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  root/.style={draw=forest,fill=forest,text=white,rounded corners=3pt,align=center,font=\small\bfseries,minimum height=0.72cm,text width=3.4cm},
+  branch/.style={draw=forest,fill=lime!45,rounded corners=3pt,align=center,font=\small\bfseries,minimum height=0.72cm,text width=3.4cm},
+  leaf/.style={draw=forest,fill=bone,rounded corners=2.5pt,align=center,font=\scriptsize,minimum height=0.76cm,text width=2.05cm},
+  aleaf/.style={draw=forest,fill=bone,rounded corners=2.5pt,align=center,font=\scriptsize,minimum height=0.66cm,text width=3.1cm},
+  edge/.style={-{Stealth[length=1.8mm]},draw=forest,thick}
+]
+\node[root] (site) at (7.4,0) {Website Vadanha};
+
+\node[branch] (home) at (4.6,-1.25) {Trang chủ (\texttt{/})\\[-1pt]{\scriptsize\normalfont Landing page one-page}};
+\node[branch] (admin) at (12.4,-1.25) {Quản trị (\texttt{/admin})\\[-1pt]{\scriptsize\normalfont CMS Dashboard}};
+
+\draw[edge] (site.south) -- ++(0,-0.22) -| (home.north);
+\draw[edge] (site.south) -- ++(0,-0.22) -| (admin.north);
+
+% Landing page sections (2 rows x 4)
+\node[leaf] (s1) at (0.85,-2.65) {Header\\(Menu, VI/EN)};
+\node[leaf] (s2) at (3.35,-2.65) {Hero \&\\Cam kết};
+\node[leaf] (s3) at (5.85,-2.65) {Dịch vụ\\(\texttt{\#services})};
+\node[leaf] (s4) at (8.35,-2.65) {Dự án\\(\texttt{\#work})};
+
+\node[leaf] (s5) at (0.85,-3.95) {Vì sao chọn\\(\texttt{\#why-us})};
+\node[leaf] (s6) at (3.35,-3.95) {Quy trình\\(\texttt{\#process})};
+\node[leaf] (s7) at (5.85,-3.95) {Hỏi đáp\\(\texttt{\#faq})};
+\node[leaf] (s8) at (8.35,-3.95) {Liên hệ \& Footer\\(\texttt{\#contact})};
+
+\draw[forest,thick] (home.south) -- ++(0,-0.22) coordinate (hmid);
+\foreach \n in {s1,s2,s3,s4} {\draw[edge] (hmid) -| (\n.north);}
+\draw[forest,thick] (hmid) -- (4.6,-3.3) coordinate (hmid2);
+\foreach \n in {s5,s6,s7,s8} {\draw[edge] (hmid2) -| (\n.north);}
+
+% Admin sections (3 stacked)
+\node[aleaf] (a1) at (12.6,-2.5) {Nội dung trang (VI/EN)};
+\node[aleaf] (a2) at (12.6,-3.32) {Dự án (ảnh, liên kết)};
+\node[aleaf] (a3) at (12.6,-4.14) {Nâng cao (SEO, menu)};
+
+\draw[forest,thick] (admin.south) -- ++(0,-0.22) -| (10.55,-4.14);
+\draw[edge] (10.55,-2.5) -- (a1.west);
+\draw[edge] (10.55,-3.32) -- (a2.west);
+\draw[edge] (10.55,-4.14) -- (a3.west);
+\end{tikzpicture}
+\caption{Sơ đồ cấu trúc website (sitemap) đề xuất cho Vadanha}
+\label{fig:sitemap}
+\end{figure}
+
+\textbf{Công nghệ:} phân tích yêu cầu, sitemap, design tokens.
+
+\subsubsection*{Kết quả đạt được}
+\begin{itemize}
+  \item Tổng hợp được thông tin về lĩnh vực hoạt động, danh mục dịch vụ và nhóm khách hàng mục tiêu của doanh nghiệp, từ đó thống nhất phạm vi và mục tiêu cơ bản của website.
+  \item Xây dựng được sitemap (Hình~\ref{fig:sitemap}), định hướng thiết kế ban đầu (bảng màu, typography, bố cục) và phương án công nghệ làm cơ sở cho giai đoạn phát triển.
+\end{itemize}
+
+% ---------- GĐ2 ----------
+\subsection{Giai đoạn 2: Thiết kế và phát triển website tĩnh, tối ưu giao diện responsive}
+
+\subsubsection*{Nhiệm vụ / Vấn đề cần giải quyết}
+Hiện thực hoá thiết kế ở giai đoạn 1 thành website thực tế: xây dựng giao diện từng section, biên tập nội dung song ngữ, hiển thị phù hợp trên điện thoại, máy tính bảng và máy tính, hỗ trợ thao tác qua bàn phím hoặc trình đọc màn hình.
+
+\subsubsection*{Cách giải quyết}
+\begin{itemize}
+  \item \textbf{Kiến trúc frontend:} phát triển theo mô hình single-page application (SPA) với React, TypeScript và build tool Vite. Mỗi section là một component độc lập, tách biệt giữa mã giao diện và dữ liệu nội dung; việc đưa toàn bộ văn bản ra file JSON tốn thêm công sức ban đầu nhưng là tiền đề để giai đoạn 3 tích hợp CMS mà không phải sửa lại component. Bước build tích hợp type-check giúp phát hiện sớm lỗi kiểu dữ liệu trước khi đưa lên production.
+  \item \textbf{Styling:} chọn Tailwind CSS kết hợp thư viện component shadcn/ui (headless, trên nền Base UI). \emph{Ưu điểm:} design tokens khai báo tập trung một lần; mã nguồn component thuộc về dự án nên dễ tuỳ biến giao diện; CSS đầu ra chỉ chứa các lớp thực sự sử dụng. \emph{Nhược điểm:} markup dài hơn so với CSS truyền thống và cần thời gian làm quen với quy ước utility-first.
+  \item \textbf{Responsive design:} bố cục triển khai theo hướng mobile-first, mở rộng dần qua các breakpoint cho tablet và desktop. Trên di động, thanh điều hướng chuyển sang menu dạng drawer.
+  \item \textbf{Accessibility:} áp dụng semantic HTML, skip link, ARIA label cho vùng điều hướng và section, thông báo trạng thái form cho trình đọc màn hình và hiển thị focus ring khi dùng bàn phím.
+  \item \textbf{Hiệu ứng:} nội dung hiện dần khi cuộn trang, xử lý bằng IntersectionObserver nhằm hạn chế ảnh hưởng đến hiệu năng cuộn.
+  \item \textbf{Đa ngôn ngữ (i18n):} dùng i18next; nội dung từng section tách thành file JSON riêng theo ngôn ngữ và nạp tự động khi build. Lựa chọn ngôn ngữ của người dùng được lưu trên trình duyệt để giữ nguyên ở các lần truy cập sau.
+  \item \textbf{SEO cơ bản:} áp dụng cấu trúc semantic HTML với tiêu đề phân cấp theo thứ bậc, khai báo các thẻ meta cơ bản (\texttt{title}, \texttt{description}, \texttt{viewport}), thẻ chia sẻ mạng xã hội (Open Graph, Twitter Card) và đồng bộ thuộc tính \texttt{lang}, tiêu đề cùng mô tả trang khi chuyển giữa tiếng Việt và tiếng Anh. Thông tin SEO được tách ra file cấu hình riêng để thuận tiện cập nhật qua CMS.
+  \item \textbf{Form liên hệ không cần backend:} khi gửi form, trình duyệt soạn sẵn email đến công ty kèm thông tin đã nhập, giúp website giữ nguyên kiến trúc tĩnh.
+  \item \textbf{Kiểm thử E2E với Playwright:} xây dựng các kịch bản kiểm thử end-to-end bằng Playwright chạy trên trình duyệt thực để kiểm tra những luồng tương tác chính gồm điều hướng theo anchor, chuyển đổi ngôn ngữ VI/EN (kèm cập nhật thẻ meta), lọc danh sách dự án theo danh mục, đóng/mở menu drawer trên giao diện di động và kiểm tra dữ liệu đầu vào ở form liên hệ. Bộ kiểm thử gồm 17 kịch bản, chạy trên hai cấu hình desktop và mobile, và được chạy tự động trong pipeline CI/CD trước mỗi lần deploy (giai đoạn 4).
+\end{itemize}
+
+\textbf{Khó khăn và cách xử lý.}
+\begin{itemize}
+  \item \emph{Routing trên static hosting:} SPA có nhiều route cần cấu hình fallback khi deploy lên static hosting. Bố cục one-page điều hướng bằng anchor giúp tránh được vấn đề này.
+  \item \emph{Đường dẫn gốc khi deploy:} do website có thể chạy dưới thư mục con hoặc domain riêng, đường dẫn gốc được truyền vào lúc build thay vì gán cứng trong mã nguồn.
+\end{itemize}
+
+\textbf{Công nghệ:} React, TypeScript, Vite, Tailwind CSS, shadcn/ui (Base UI), i18next, Lucide icons, Playwright, oxlint.
+
+\subsubsection*{Kết quả đạt được}
+\begin{itemize}
+  \item Triển khai được website tĩnh gồm các section theo sitemap đề xuất (Hình~\ref{fig:landing}), hỗ trợ song ngữ Việt -- Anh và bố cục responsive theo hướng mobile-first.
+  \item Các thẻ meta phục vụ SEO cơ bản được cấu hình đồng bộ theo ngôn ngữ; những luồng tương tác chính đã được kiểm tra bằng kịch bản kiểm thử E2E với Playwright.
+  \item Mã nguồn được tổ chức tách biệt giữa component, design tokens và dữ liệu nội dung, kèm tài liệu hướng dẫn chạy cục bộ và build.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}
+\begin{subfigure}{0.485\textwidth}\centering
+  \fcolorbox{black!20}{white}{\includegraphics[width=\dimexpr\linewidth-0.8pt\relax]{figures/vadanha-1.png}}
+  \caption{Header, section Hero và xem trước dự án}
+\end{subfigure}\hfill
+\begin{subfigure}{0.485\textwidth}\centering
+  \fcolorbox{black!20}{white}{\includegraphics[width=\dimexpr\linewidth-0.8pt\relax]{figures/vadanha-2.png}}
+  \caption{Section Work với bộ lọc danh mục và dự án tiêu biểu}
+\end{subfigure}
+\caption{Giao diện thực tế của website tĩnh Vadanha (màn hình máy tính)}
+\label{fig:landing}
+\end{figure}
+
+% ---------- GĐ3 ----------
+\subsection{Giai đoạn 3: Nghiên cứu và phát triển hệ thống CMS Dashboard}
+
+\subsubsection*{Nhiệm vụ / Vấn đề cần giải quyết}
+Sau giai đoạn 2, mọi cập nhật nội dung đều cần lập trình viên sửa mã nguồn. Mục tiêu là xây dựng CMS Dashboard giúp người quản trị không chuyên lập trình đăng nhập, chỉnh sửa nội dung song ngữ, thay ảnh dự án và xuất bản lên website, đồng thời giữ kiến trúc không cần server, database và không phát sinh chi phí.
+
+\subsubsection*{Cách giải quyết}
+\textbf{Lựa chọn CMS: Sveltia CMS (Git-based CMS).} Nội dung tiếp tục lưu dưới dạng file JSON trong repository; mỗi khi người quản trị chọn \emph{Lưu}, CMS gọi GitHub API tạo một commit mới để kích hoạt pipeline CI/CD ở giai đoạn 4, giúp website tự cập nhật sau khi pipeline hoàn tất. \emph{Ưu điểm:} phần tích hợp vào dự án chỉ gồm một trang HTML và một file cấu hình, không cần server hay database riêng, hỗ trợ chỉnh sửa nội dung đa ngôn ngữ và lưu lịch sử chỉnh sửa trên Git để hoàn tác khi cần. \emph{Nhược điểm:} cần bổ sung một dịch vụ OAuth nhỏ để hỗ trợ đăng nhập bằng GitHub, và thay đổi cần chờ pipeline build và kiểm thử hoàn tất thay vì hiển thị tức thời.
+
+Hình~\ref{fig:save} mô tả luồng xử lý từ khi người quản trị chọn \emph{Lưu} đến khi nội dung mới hiển thị trên website. Công đoạn lưu nội dung và deploy độc lập nhau: CMS báo lưu thành công ngay khi commit được tạo, còn website chỉ cập nhật nếu cả bước build và kiểm thử đều thành công.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\lifeline{0}{Người quản trị}{-6.3}{a}
+\lifeline{2.75}{Sveltia CMS}{-6.3}{b}
+\lifeline{5.5}{GitHub}{-6.3}{c}
+\lifeline{8.25}{GitHub Actions}{-6.3}{d}
+\lifeline{11.0}{GitHub Pages}{-6.3}{e}
+\lifeline{13.75}{Khách truy cập}{-6.3}{f}
+\msg{0}{2.75}{-0.95}{Bấm Lưu}
+\msg{2.75}{5.5}{-1.55}{Tạo commit qua API}
+\ret{5.5}{2.75}{-2.15}{Commit thành công}
+\ret{2.75}{0}{-2.75}{Thông báo đã lưu}
+\msg{5.5}{8.25}{-3.35}{Trigger workflow}
+\draw[forest,fill=white] (7.45,-3.75) rectangle (11.8,-4.95);
+\node[draw=forest,fill=bone,font=\scriptsize\bfseries,anchor=north west,inner sep=2pt] at (7.45,-3.75) {ref};
+\node[font=\scriptsize,align=center] at (9.7,-4.4) {Build, test \& deploy\\(xem Hình~\ref{fig:cicd})};
+\msg{13.75}{11.0}{-5.5}{Truy cập website}
+\ret{11.0}{13.75}{-6.0}{Nội dung mới}
+\end{tikzpicture}
+\caption{Sequence diagram: từ lúc lưu nội dung trên CMS đến khi website được cập nhật}
+\label{fig:save}
+\end{figure}
+
+\textbf{Triển khai Dashboard:}
+\begin{itemize}
+  \item Cấu hình ba nhóm nội dung: \emph{Nội dung trang} (văn bản các section, chỉnh sửa song song tiếng Việt và tiếng Anh kèm khung xem trước và lịch sử thay đổi, Hình~\ref{fig:cms-ui}), \emph{Dự án} (tên, danh mục, liên kết và ảnh dự án) và \emph{Nâng cao} (thông tin SEO, nhãn menu, văn bản accessibility). Phần lớn các trường được đặt nhãn tiếng Việt; một số trường dễ nhập sai có thêm hướng dẫn.
+  \item Quản lý hình ảnh: ảnh tải lên qua Dashboard được lưu trực tiếp trong repository và hiển thị trên website sau lượt deploy tiếp theo.
+  \item Chuyển hình minh hoạ dự án từ dạng dựng bằng component sang ảnh tải lên để người quản trị tự thay đổi; lược bỏ các trường cấu hình không cần thiết để giảm số trường người quản trị phải điền.
+  \item Cập nhật section Work với ba website khách hàng thực tế của Vadanha (minh hoạ ở Hình~\ref{fig:landing}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}
+\fcolorbox{black!20}{white}{\includegraphics[width=0.90\textwidth]{figures/vadanha-3.png}}
+\caption{Giao diện CMS Dashboard (Sveltia CMS): chỉnh sửa nội dung song ngữ, xem trước trực tiếp và theo dõi lịch sử thay đổi}
+\label{fig:cms-ui}
+\end{figure}
+
+\textbf{Đăng nhập và cấp quyền truy cập.} Để lưu thay đổi, CMS cần GitHub token có quyền ghi vào repository. Hệ thống kết hợp hai phương thức: GitHub OAuth (qua Cloudflare Worker) cho người có tài khoản GitHub, và fine-grained access token tuân thủ nguyên tắc least privilege (một repository, chỉ quyền đọc/ghi nội dung, có thời hạn và gửi qua kênh an toàn) cho quản trị viên chưa có tài khoản GitHub. \emph{Ưu điểm:} miễn phí, không cần xây dựng hệ thống quản lý tài khoản riêng, ghi nhận người chỉnh sửa trên từng commit khi dùng OAuth và có thể thu hồi token khi cần. \emph{Nhược điểm:} phương án access token không có xác thực hai lớp (2FA), tiềm ẩn rủi ro nếu lộ token và phải gia hạn định kỳ; cách làm này phù hợp quy mô ít quản trị viên nội bộ, khi số người dùng tăng cần nâng cấp sang trang đăng nhập riêng dùng token ngắn hạn.
+
+Hình~\ref{fig:oauth} minh hoạ luồng xác thực OAuth. Client secret chỉ lưu trên Worker và không truyền xuống trình duyệt; đây là lý do cần Worker dù website là static site. Với phương án access token, người quản trị nhập trực tiếp token vào CMS để gọi GitHub API mà không qua Worker.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\lifeline{0}{Người quản trị}{-6.1}{a}
+\lifeline{4.2}{Sveltia CMS}{-6.1}{b}
+\lifeline{8.4}{Cloudflare Worker}{-6.1}{c}
+\lifeline{12.6}{GitHub}{-6.1}{d}
+\msg{0}{4.2}{-0.95}{Chọn Sign in with GitHub}
+\msg{4.2}{8.4}{-1.55}{Mở cửa sổ xác thực}
+\msg{8.4}{12.6}{-2.15}{Chuyển đến trang OAuth}
+\msg{0}{12.6}{-2.75}{Đăng nhập và cấp quyền cho ứng dụng}
+\ret{12.6}{8.4}{-3.35}{Callback (authorization code)}
+\msg{8.4}{12.6}{-3.95}{Đổi code + client secret}
+\ret{12.6}{8.4}{-4.55}{Access token}
+\ret{8.4}{4.2}{-5.15}{Gửi token về CMS}
+\msg{4.2}{12.6}{-5.75}{Đọc/ghi nội dung bằng token (GitHub API)}
+\end{tikzpicture}
+\caption{Sequence diagram: đăng nhập Dashboard bằng GitHub OAuth qua Cloudflare Worker}
+\label{fig:oauth}
+\end{figure}
+
+\textbf{Công nghệ:} Sveltia CMS (Git-based CMS), GitHub API, OAuth, Cloudflare Workers, fine-grained access token.
+
+\subsubsection*{Kết quả đạt được}
+\begin{itemize}
+  \item Xây dựng được CMS Dashboard cho phép chỉnh sửa nội dung song ngữ, hình ảnh và thông tin dự án mà không cần sửa trực tiếp mã nguồn.
+  \item Qua quá trình thử nghiệm cập nhật thực tế, các thay đổi từ Dashboard được ghi nhận thành commit trên Git, cho phép theo dõi lịch sử và hoàn tác khi cần.
+  \item Ở quy mô hiện tại, các cập nhật thường ngày (văn bản, hình ảnh, thông tin dự án) có thể thực hiện qua Dashboard mà không cần lập trình viên; hạ tầng chưa phát sinh chi phí.
+\end{itemize}
+
+% ---------- GĐ4 ----------
+\subsection{Giai đoạn 4: Xây dựng quy trình CI/CD}
+
+\subsubsection*{Nhiệm vụ / Vấn đề cần giải quyết}
+Mỗi khi mã nguồn hoặc nội dung thay đổi, website cần được build lại và triển khai lên hosting. Thao tác thủ công chậm, dễ sai sót và không phù hợp với người quản trị dùng CMS. Do đó, cần một quy trình tự động cập nhật website khi có thay đổi hợp lệ, đồng thời chặn bản build lỗi hoặc bản làm hỏng các chức năng chính trước khi lên production.
+
+\subsubsection*{Cách giải quyết}
+\textbf{CI: GitHub Actions.} Workflow tự kích hoạt khi có commit mới trên nhánh chính (gồm cả commit từ CMS) hoặc chạy thủ công khi cần. Quy trình gồm ba job, trong đó Build và Test chạy song song:
+\begin{itemize}
+  \item \textbf{Build:} thiết lập Node.js kèm cache dependency, cài các gói phụ thuộc theo lock file, type-check, build website theo đường dẫn gốc của môi trường hosting và đóng gói đầu ra thành artifact.
+  \item \textbf{Test:} cài Chromium (headless) và chạy bộ kiểm thử E2E Playwright (giai đoạn 2) trên bản production build, ở hai cấu hình desktop và mobile. Khi có kịch bản thất bại, báo cáo kiểm thử dạng HTML được lưu thành artifact để xem lại nguyên nhân.
+  \item \textbf{Deploy:} chỉ chạy khi cả Build và Test đều thành công để đưa artifact lên GitHub Pages; lỗi ở bất kỳ bước nào sẽ dừng pipeline trước khi deploy.
+  \item \textbf{Bảo mật và ổn định:} workflow chỉ được cấp quyền tối thiểu cần thiết và xác thực với GitHub Pages qua OIDC thay vì lưu secret dài hạn; các lượt deploy được xếp hàng chạy tuần tự để tránh xung đột.
+\end{itemize}
+
+Hình~\ref{fig:cicd} mô tả trình tự thực thi của quy trình CI/CD trên GitHub Actions và GitHub Pages.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\lifeline{0}{Dev / CMS}{-8.0}{a}
+\lifeline{2.75}{GitHub Repo\\(nhánh main)}{-8.0}{b}
+\lifeline{5.5}{Job Build\\(Actions)}{-8.0}{c}
+\lifeline{8.25}{Job Test\\(Actions)}{-8.0}{d}
+\lifeline{11.0}{Job Deploy\\(Actions)}{-8.0}{e}
+\lifeline{13.75}{GitHub Pages}{-8.0}{f}
+\msg{0}{2.75}{-0.95}{Push / chạy thủ công}
+% par: Build và Test chạy song song
+\draw[forest] (2.2,-1.3) rectangle (10.9,-4.05);
+\node[draw=forest,fill=bone,font=\scriptsize\bfseries,anchor=north west,inner sep=2pt] at (2.2,-1.3) {par};
+\msg{2.75}{5.5}{-1.85}{Chạy job Build}
+\draw[msgarrow] (5.5,-2.3) -- ++(0.4,0) -- ++(0,-0.35) -- ++(-0.4,0);
+\node[font=\scriptsize,anchor=west,align=left,fill=white,inner sep=1pt] at (5.95,-2.47) {\texttt{npm ci}, type-check\\\& build};
+\draw[forest,dashed] (2.2,-2.95) -- (10.9,-2.95);
+\draw[msgarrow] (2.75,-3.35) -- node[pos=0.3,above=1pt,font=\scriptsize,inner sep=1pt]{Chạy job Test} (8.25,-3.35);
+\draw[msgarrow] (8.25,-3.5) -- ++(0.4,0) -- ++(0,-0.35) -- ++(-0.4,0);
+\node[font=\scriptsize,anchor=west,align=left,fill=white,inner sep=1pt] at (8.7,-3.67) {Cài Chromium,\\chạy test E2E};
+% alt: chỉ deploy khi cả hai job thành công
+\draw[forest] (4.95,-4.4) rectangle (14.4,-7.75);
+\node[draw=forest,fill=bone,font=\scriptsize\bfseries,anchor=north west,inner sep=2pt] at (4.95,-4.4) {alt};
+\node[font=\scriptsize,anchor=west] at (5.65,-4.62) {[Build hoặc Test lỗi]};
+\node[font=\scriptsize,anchor=west,fill=white,inner sep=1pt] at (5.7,-5.02) {Dừng pipeline, không chạy Deploy};
+\draw[forest,dashed] (4.95,-5.35) -- (14.4,-5.35);
+\node[font=\scriptsize,anchor=west] at (5.65,-5.57) {[cả hai thành công]};
+\draw[msgarrow] (5.5,-6.3) -- node[pos=0.25,above=1pt,font=\scriptsize,inner sep=1pt]{Artifact (\texttt{dist})} (11.0,-6.3);
+\msg{11.0}{13.75}{-6.85}{Xác thực OIDC \& deploy}
+\ret{13.75}{11.0}{-7.4}{Cập nhật site (HTTPS)}
+\end{tikzpicture}
+\caption{Sequence diagram: quy trình CI/CD tự động build, kiểm thử và deploy lên GitHub Pages}
+\label{fig:cicd}
+\end{figure}
+
+\emph{Ưu điểm của GitHub Actions:} nằm cùng nền tảng với repository và CMS nên commit mới tự kích hoạt workflow mà không cần đồng bộ kho mã nguồn, có action chính thức cho GitHub Pages và miễn phí cho repository public. \emph{Nhược điểm:} phụ thuộc vào hệ sinh thái GitHub và chịu giới hạn hạn mức chạy theo chính sách nền tảng.
+
+\textbf{CD: GitHub Pages.} Đầu ra sau build là static site (HTML, CSS, JavaScript và ảnh), không cần server ứng dụng; website được gắn custom domain riêng kèm HTTPS. \emph{Ưu điểm:} miễn phí, tập trung toàn bộ vòng đời website (mã nguồn, nội dung CMS, build, hosting) trên một nền tảng và hỗ trợ sẵn HTTPS cùng custom domain. \emph{Nhược điểm:} chỉ phục vụ nội dung tĩnh và không có sẵn preview deploy cho từng nhánh phát triển; giới hạn thứ nhất không ảnh hưởng vì website không dùng backend; với giới hạn thứ hai, bộ kiểm thử E2E trong pipeline giúp chặn lỗi ở các luồng tương tác chính trước khi deploy, còn thay đổi về giao diện vẫn cần được kiểm tra cục bộ trước khi đẩy lên nhánh chính.
+
+\textbf{Công nghệ:} GitHub Actions, GitHub Pages, Node.js, Playwright, OIDC, custom domain (DNS).
+
+\subsubsection*{Kết quả đạt được}
+\begin{itemize}
+  \item Các thay đổi đẩy lên nhánh chính từ lập trình viên hoặc từ CMS được tự động build, kiểm thử và deploy; qua kiểm tra thực tế, nội dung mới thường xuất hiện trên website sau khoảng \todo{số phút đo lại sau khi thêm job Test} kể từ lúc lưu.
+  \item Khi phát sinh lỗi ở bước type-check, build hoặc kiểm thử E2E, pipeline dừng trước bước deploy nhằm hạn chế đưa bản lỗi lên production; nhật ký các lượt triển khai và báo cáo kiểm thử khi thất bại được lưu lại trên GitHub Actions để theo dõi.
+\end{itemize}
+
+% ============================== 4. BÀN GIAO ==============================
+\section{Sản phẩm bàn giao và kết quả đạt được}
+
+\begin{table}[H]
+\centering\small
+\caption{Danh sách sản phẩm bàn giao}
+\begin{tabularx}{\textwidth}{@{}l L@{}}
+\toprule
+\textbf{Sản phẩm} & \textbf{Mô tả} \\
+\midrule
+Website & Website giới thiệu doanh nghiệp responsive, song ngữ Việt -- Anh, tích hợp SEO cơ bản, trình bày dịch vụ, quy trình và các dự án khách hàng thực tế \\
+CMS Dashboard & Trang quản trị cho phép chỉnh sửa nội dung, hình ảnh và dự án; đăng nhập bằng GitHub hoặc access token \\
+Pipeline CI/CD & Tự động build, chạy kiểm thử E2E và deploy website lên GitHub Pages khi có thay đổi \\
+Mã nguồn \& Kiểm thử & Repository chứa mã nguồn React/TypeScript, nội dung song ngữ và bộ kịch bản kiểm thử E2E bằng Playwright \\
+Tài liệu & Hướng dẫn cài đặt, build, deploy, thiết lập đăng nhập và sử dụng Dashboard cho người quản trị \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Kết quả so với mục tiêu.} Trong phạm vi thực tập, các mục tiêu ban đầu cơ bản được thực hiện: website giới thiệu hiển thị các nhóm thông tin chính và điều hướng người dùng đến form liên hệ; hỗ trợ chuyển đổi song ngữ Việt -- Anh; cho phép quản trị viên cập nhật văn bản và hình ảnh qua CMS Dashboard mà không cần can thiệp mã nguồn. Ở quy mô vận hành hiện tại, hệ thống hoạt động trên các dịch vụ hạ tầng miễn phí.
+
+\textbf{Kiến thức và kỹ năng đạt được.}
+\begin{itemize}
+  \item Quy trình phát triển website thực tế từ phân tích yêu cầu, thiết kế, lập trình đến triển khai và bàn giao.
+  \item Phát triển frontend với React, TypeScript, Tailwind CSS, i18n, responsive design, accessibility, SEO cơ bản và kiểm thử E2E bằng Playwright.
+  \item Tích hợp Git-based CMS, xác thực OAuth, cấp quyền theo nguyên tắc least privilege và đánh giá rủi ro bảo mật.
+  \item Xây dựng quy trình CI/CD với GitHub Actions (build, kiểm thử E2E, deploy), triển khai static hosting và cấu hình custom domain.
+  \item Kỹ năng đánh giá giải pháp kỹ thuật: phân tích ưu, nhược điểm của lựa chọn công nghệ theo bối cảnh thực tế của dự án.
+\end{itemize}
+
+\end{document}
