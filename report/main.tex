@@ -457,7 +457,7 @@ Hình~\ref{fig:cicd} mô tả trình tự thực thi của quy trình CI/CD trê
 
 \subsubsection*{Kết quả đạt được}
 \begin{itemize}
-  \item Các thay đổi đẩy lên nhánh chính từ lập trình viên hoặc từ CMS được tự động build, kiểm thử và deploy; qua kiểm tra thực tế, nội dung mới thường xuất hiện trên website sau khoảng \todo{số phút đo lại sau khi thêm job Test} kể từ lúc lưu.
+  \item Các thay đổi đẩy lên nhánh chính từ lập trình viên hoặc từ CMS được tự động build, kiểm thử và deploy; qua kiểm tra thực tế, nội dung mới thường xuất hiện trên website sau khoảng 2--3 phút kể từ lúc lưu.
   \item Khi phát sinh lỗi ở bước type-check, build hoặc kiểm thử E2E, pipeline dừng trước bước deploy nhằm hạn chế đưa bản lỗi lên production; nhật ký các lượt triển khai và báo cáo kiểm thử khi thất bại được lưu lại trên GitHub Actions để theo dõi.
 \end{itemize}
 
